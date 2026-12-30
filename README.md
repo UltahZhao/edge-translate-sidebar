@@ -60,6 +60,19 @@
 
 RapidOCR 首次运行可能需要联网下载模型，之后可离线使用。本地 OCR 服务只监听本机地址，不接受外部网络访问。
 
+## 通过 GitHub Packages 安装
+
+项目同时以 [`@ultahzhao/edge-translate-sidebar`](https://github.com/UltahZhao/edge-translate-sidebar/pkgs/npm/edge-translate-sidebar) 发布到 GitHub Packages。需要 Node.js 20+，以及一个具有 `read:packages` 权限并已获仓库访问授权的 GitHub 令牌。
+
+```powershell
+npm login --scope=@ultahzhao --registry=https://npm.pkg.github.com
+npm install @ultahzhao/edge-translate-sidebar --registry=https://npm.pkg.github.com
+```
+
+安装后可直接加载 `node_modules/@ultahzhao/edge-translate-sidebar/extension`，或使用包内的 `dist/edge-translate-sidebar-1.9.3.zip`。npm 包包含扩展源码、安装包、README 和许可证，不包含测试、截图或第三方 PDF.js 存档。
+
+维护者可以通过仓库的 Actions 页面手动运行 `Publish package to GitHub Packages`，或发布 GitHub Release 自动触发同一工作流。
+
 ## 配置翻译服务
 
 扩展默认提供**微软翻译（免费）**、Google 翻译免费接口和 MyMemory。在设置页的“翻译服务”中点击相应服务的**编辑**，填写配置后可以先点**测试连接**，再保存并启用。也可以添加 OpenAI 兼容接口或自定义 HTTP 接口。
