@@ -1,0 +1,12 @@
+{
+  "name": "edge-translate-sidebar",
+  "version": "1.9.3",
+  "private": true,
+  "type": "module",
+  "description": "译侧栏 · 一个自包含的 Edge / Chromium 侧边栏翻译扩展",
+  "scripts": {
+    "test": "node tests/lib.test.mjs",
+    "check": "node --check extension/background.js && node --check extension/lib.js && node --check extension/sidepanel.js && node --check extension/content.js && node --check extension/selection-ball.js && node --check extension/options.js && node --check extension/pdf-viewer-bridge.js",
+    "e2e": "node tests/e2e.mjs"
+  }
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>译侧栏</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          <h1>译侧栏</h1>
+          <p>Translate Sidebar</p>
+        </div>
+      </div>
+      <button id="openSettingsBtn" class="icon-btn" type="button" title="打开设置页面" aria-label="打开设置页面">⚙</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="功能">
+      <button class="tab-btn active" id="tab-text" type="button" role="tab" aria-selected="true" aria-controls="panel-text" data-tab="text">文本翻译</button>
+      <button class="tab-btn" id="tab-page" type="button" role="tab" aria-selected="false" aria-controls="panel-page" data-tab="page">网页翻译</button>
+      <button class="tab-btn" id="tab-shot" type="button" role="tab" aria-selected="false" aria-controls="panel-shot" data-tab="shot">截图翻译</button>
+      <button class="tab-btn" id="tab-pdf" type="button" role="tab" aria-selected="false" aria-controls="panel-pdf" data-tab="pdf">PDF 阅读</button>
+    </nav>
+
+    <main>
+      <!-- 文本翻译 -->
+      <section class="panel active" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <div class="lang-row">
+          <label class="sr-only" for="sourceLang">源语言</label>
+          <select id="sourceLang" title="源语言"></select>
+          <button id="swapBtn" class="swap-btn" type="button" title="交换语言" aria-label="交换语言">⇄</button>
+          <label class="sr-only" for="targetLang">目标语言</label>
+          <select id="targetLang" title="目标语言"></select>
+        </div>
+
+        <div class="card input-card" id="inputCard">
+          <label class="sr-only" for="inputText">要翻译的文字</label>
+          <textarea id="inputText" rows="5" spellcheck="false" placeholder="输入或粘贴文字…&#10;也可以选中网页文字后右键 →「用译侧栏翻译所选文字」"></textarea>
+          <div class="input-footer">
+            <span id="charCount" class="muted small">0 字</span>
+            <div class="input-actions">
+              <button id="readClipboardBtn" class="text-btn" type="button" title="在 PDF 中选中文字后按 Ctrl+C，再点这里；会读取剪贴板并翻译">读取剪贴板</button>
+              <button id="readSelectionBtn" class="text-btn" type="button">读取选中文字</button>
+              <button id="clearBtn" class="text-btn" type="button">清空</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="provider-row">
+          <label for="textProvider" class="muted small">翻译服务</label>
+          <select id="textProvider"></select>
+        </div>
+
+        <button id="translateBtn" class="btn primary block big" type="button">翻译</button>
+
+        <div id="resultCard" class="card result-card hidden" aria-live="polite">
+          <div class="result-head">
+            <span id="resultMeta" class="muted small"></span>
+            <button id="copyBtn" class="text-btn" type="button">复制</button>
+          </div>
+          <div id="resultText" class="result-text"></div>
+        </div>
+
+        <!-- 说明与网页版入口固定在页签最底部，避免挤占翻译结果的阅读区。 -->
+        <div id="textPanelFooter" class="panel-footer">
+          <div class="section-head">
+            <h2>网页版翻译</h2>
+            <span class="muted small">右侧小窗打开</span>
+          </div>
+          <div id="webQuickLinks" class="chips"></div>
+          <p class="hint">小提示：网页版翻译会用当前输入框里的文字作为待翻译内容；输入框为空时只打开网站首页。右侧小窗是独立的 Edge 窄窗口，会尽量贴在浏览器右侧。</p>
+        </div>
+      </section>
+
+      <!-- 网页翻译 -->
+      <section class="panel" id="panel-page" role="tabpanel" aria-labelledby="tab-page">
+        <div class="card page-card">
+          <div class="page-label">当前页面</div>
+          <div id="pageTitle" class="page-title">—</div>
+          <div id="pageUrl" class="page-url muted small"></div>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">目标语言</span>
+            <select id="pageTargetLang"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">显示方式</span>
+            <select id="pageMode">
+              <option value="bilingual">双语对照（推荐）</option>
+              <option value="replace">仅显示译文</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">译文样式（双语对照）</span>
+          <select id="pageStyle" title="双语对照的译文样式"></select>
+          <span class="field-hint">默认是「虚线边框」，更多样式和预览可在设置页面选择。</span>
+        </label>
+
+        <div class="provider-row">
+          <label for="pageProvider" class="muted small">翻译服务</label>
+          <select id="pageProvider"></select>
+        </div>
+
+        <div class="button-row">
+          <button id="translatePageBtn" class="btn primary grow" type="button">翻译当前网页</button>
+          <button id="cancelPageBtn" class="btn ghost hidden" type="button">取消</button>
+        </div>
+        <div class="button-row">
+          <button id="restorePageBtn" class="btn soft grow" type="button" disabled>恢复原网页</button>
+          <button id="refreshPageBtn" class="btn ghost" type="button" title="重新读取当前标签页状态">刷新状态</button>
+        </div>
+
+        <div id="pageStatusCard" class="card status-card">
+          <div id="pageStatusText" class="status-text">打开一个普通网页后，点击「翻译当前网页」。</div>
+          <div id="pageProgressWrap" class="progress hidden"><div id="pageProgressBar" class="progress-bar"></div></div>
+          <div id="pageStatusExtra" class="muted small"></div>
+        </div>
+
+        <!-- 说明文字固定在页签最底部，避免挤占主要操作区和状态区。 -->
+        <div id="pagePanelFooter" class="panel-footer">
+          <div class="notice">
+            <strong>说明：</strong>逐段翻译网页文字，不改动原网页服务器。<br />
+              · “双语对照”会在每段原文后追加译文，保留原排版、链接和图片；<br />
+              · “仅显示译文”会直接替换文字节点，点击“恢复原网页”即可还原；<br />
+              · 双语对照支持多种译文样式，默认「虚线边框」；可随时在设置页面切换；<br />
+              · 会批量发送网页文本（OpenAI 兼容接口支持一次请求翻译多段），减少请求往返；<br />
+              · 受保护页面无法注入脚本：edge:// 内置页、扩展页、Edge 加载项商店、PDF 阅读器等；<br />
+            · 只处理当前已存在的文本，滚动后新加载的内容需要再点一次；不翻译图片里的文字。<br />
+            · 服务不可用或被限流时，请到设置页的「翻译服务」换一个服务（例如百度、DeepL、自建接口）。
+          </div>
+        </div>
+      </section>
+
+      <!-- 截图翻译 -->
+      <section class="panel" id="panel-shot" role="tabpanel" aria-labelledby="tab-shot">
+        <div class="card shot-intro">
+          <div class="page-label">截图翻译</div>
+          <h2 class="shot-title">PDF / 扫描件 / 图片文字</h2>
+          <p class="hint">适用于 Edge 内置 PDF 阅读器、扫描件、图片等无法注入整页翻译脚本的页面。截取当前可见区域后拖动框选局部；也可以把其它截图工具（Win+Shift+S 等）的截图直接 Ctrl+V 粘贴到这里。</p>
+          <div class="button-row">
+            <button id="captureBtn" class="btn primary grow" type="button">截取当前可见区域</button>
+            <button id="pasteShotBtn" class="btn ghost" type="button" title="读取剪贴板里的截图；也可以直接按 Ctrl+V 粘贴">粘贴截图</button>
+          </div>
+        </div>
+
+        <div id="shotEmpty" class="notice">操作：切换到要翻译的 PDF / 网页，让文字显示在屏幕上 → 回到侧栏点「截取当前可见区域」→ 在截图上拖动框选文字 → 点「识别并翻译所选区域」。</div>
+
+        <div id="shotWorkspace" class="hidden">
+          <div class="shot-toolbar">
+            <span id="shotInfo" class="muted small"></span>
+            <button id="shotRecaptureBtn" class="text-btn" type="button">重新截取</button>
+          </div>
+          <div id="shotStage" class="shot-stage" aria-label="截图选区，可拖动框选">
+            <img id="shotImage" alt="当前可见区域截图" draggable="false" />
+            <div id="shotSelection" class="shot-selection hidden"></div>
+            <div id="shotDragHint" class="shot-drag-hint">按住鼠标拖动，框选局部文字（只识别选区，更快）</div>
+          </div>
+          <div class="button-row">
+            <button id="shotFullBtn" class="btn ghost small" type="button" title="识别整张截图，通常更慢">全图（较慢）</button>
+            <button id="shotOcrBtn" class="btn primary grow" type="button" disabled>识别并翻译所选区域</button>
+          </div>
+        </div>
+
+        <div class="provider-row">
+          <label for="shotOcrProvider" class="muted small">OCR 识别服务</label>
+          <select id="shotOcrProvider"></select>
+        </div>
+        <p id="ocrServiceNote" class="hint ocr-service-note"></p>
+
+        <div id="shotOcrCard" class="card result-card hidden">
+          <div class="result-head">
+            <span class="muted small">OCR 识别结果（可修改）</span>
+            <button id="shotRetranslateBtn" class="text-btn" type="button">重新翻译</button>
+          </div>
+          <textarea id="shotOcrText" rows="3" spellcheck="false" placeholder="识别出的文字会显示在这里"></textarea>
+        </div>
+
+        <div id="shotResultCard" class="card result-card hidden" aria-live="polite">
+          <div class="result-head">
+            <span id="shotResultMeta" class="muted small"></span>
+            <button id="shotCopyBtn" class="text-btn" type="button">复制</button>
+          </div>
+          <div id="shotResultText" class="result-text"></div>
+        </div>
+
+        <p class="hint">识别并翻译 = 先 OCR 把选区图片转成文字，再用当前翻译服务翻译成上方「目标语言」。识别结果有误时可以直接在上面的文本框里改正，再点「重新翻译」。</p>
+      </section>
+
+      <!-- PDF 阅读 -->
+      <section class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf">
+        <div class="card shot-intro">
+          <div class="page-label">PDF 阅读器</div>
+          <h2 class="shot-title">在 PDF 里划词，直接进侧栏翻译</h2>
+          <p class="hint">用译侧栏自带的 PDF 阅读器打开 PDF（会在新标签页打开）。侧栏保持打开时，在 PDF 中拖选文字会直接填入「文本翻译」并自动翻译；侧栏关闭时会出现小「译」按钮、双击空格快捷键和译文气泡。PDF 只在本地读取，不会被上传。</p>
+          <div class="button-row">
+            <button id="openPdfLocalBtn" class="btn primary grow" type="button">打开本地 PDF</button>
+            <button id="openCurrentPdfBtn" class="btn soft" type="button" title="当前标签页是 .pdf 网址时，用它重新在译侧栏阅读器中打开">打开当前标签页 PDF</button>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <label class="field">
+            <span class="field-label">输入 PDF 网址</span>
+            <input id="pdfUrlInput" type="url" spellcheck="false" autocomplete="off" placeholder="https://example.com/document.pdf" />
+          </label>
+          <button id="openPdfUrlBtn" class="btn primary block" type="button">打开 PDF 网址</button>
+        </div>
+
+        <div id="pdfTabMessage" class="notice hidden" role="status"></div>
+
+        <div class="panel-footer">
+          <p class="hint">使用说明：<br />
+            · 打开阅读器后，点阅读器工具栏的「打开译侧栏」，或直接划词后用「译」按钮 / 双击空格；浏览器规定侧栏只能由用户点击打开，无法自动弹出。<br />
+            · 只有带文字层的 PDF 才能划词；扫描版、图片型 PDF 请继续用「截图翻译」。<br />
+            · 远程 PDF 受登录 Cookie 与跨域限制，个别网址可能加载失败；可先下载文件再用「打开本地 PDF」。<br />
+            · 阅读器是独立的新标签页，自带翻页、缩放、搜索、下载与打印；关闭它不会关闭侧栏。</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

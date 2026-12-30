@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>译侧栏 · 设置</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="options-body">
+    <header class="options-topbar">
+      <div class="options-brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="" width="38" height="38" />
+        <div>
+          <h1>译侧栏</h1>
+          <p>设置 · Translate Sidebar</p>
+        </div>
+      </div>
+      <div class="options-top-actions">
+          <span class="options-version" id="optionsVersion">v1.9.3</span>
+      </div>
+    </header>
+
+    <div class="options-layout">
+      <aside class="options-nav" aria-label="设置分类">
+        <button class="options-nav-btn active" type="button" data-section="general">通用</button>
+        <button class="options-nav-btn" type="button" data-section="shortcuts">快捷键</button>
+        <button class="options-nav-btn" type="button" data-section="providers">翻译服务</button>
+        <button class="options-nav-btn" type="button" data-section="ocr">OCR 识别</button>
+        <button class="options-nav-btn" type="button" data-section="web">网页版翻译</button>
+      </aside>
+
+      <main class="options-main">
+        <p class="options-intro">
+          设置只保存在当前浏览器本地，不需要登录账号；翻译请求只会发往你配置的 API 服务。
+        </p>
+
+        <section class="options-section active" id="section-general">
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>语言与默认服务</h2>
+                <p>文本翻译和网页翻译默认使用这里的服务与语言。</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">源语言</span>
+                <select id="optSourceLang"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">目标语言</span>
+                <select id="optTargetLang"></select>
+              </label>
+              <label class="field span-2">
+                <span class="field-label">默认翻译服务</span>
+                <select id="optProviderId"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>网页翻译</h2>
+                <p>双语对照会在原文下方追加译文；仅译文会直接替换文字，可随时恢复原网页。</p>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">默认显示模式</span>
+              <div class="segmented" id="optPageMode" role="group" aria-label="默认显示模式">
+                <button class="seg-btn" type="button" data-mode="bilingual">双语对照</button>
+                <button class="seg-btn" type="button" data-mode="replace">仅译文</button>
+              </div>
+            </div>
+            <div class="style-heading">
+              <h3>双语对照译文样式</h3>
+              <span class="muted small">默认：虚线边框</span>
+            </div>
+            <div id="styleGrid" class="style-grid" role="radiogroup" aria-label="译文样式"></div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>划词气泡</h2>
+                <p>选中网页文字后可显示小「译」按钮，或在松手后自动显示译文气泡。</p>
+              </div>
+            </div>
+            <label class="check-row options-check-row">
+              <input id="optSelectionEnabled" type="checkbox" />
+              <span>启用划词气泡</span>
+            </label>
+            <div class="field">
+              <span class="field-label">选中文字后</span>
+              <div class="segmented" id="optSelectionMode" role="group" aria-label="划词触发方式">
+                <button class="seg-btn" type="button" data-mode="button">显示小按钮</button>
+                <button class="seg-btn" type="button" data-mode="auto">自动翻译</button>
+              </div>
+              <p class="hint">侧栏打开时，选中文字会直接送入侧栏并自动翻译，页面内不显示按钮或气泡。</p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>悬浮球</h2>
+                <p>悬浮球可在网页中拖动，位置会按网站记忆。</p>
+              </div>
+            </div>
+            <div class="button-row">
+              <button id="optResetBallBtn" class="btn soft small" type="button">重置悬浮球位置</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="options-section" id="section-shortcuts">
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>划词翻译快捷键</h2>
+                <p>选中网页文字后，不用去找小「译」按钮：按下快捷键即可直接显示译文气泡。</p>
+              </div>
+            </div>
+            <label class="check-row options-check-row">
+              <input id="optShortcutEnabled" type="checkbox" />
+              <span>启用划词翻译快捷键</span>
+            </label>
+            <div class="field">
+              <span class="field-label">快捷键</span>
+              <div class="shortcut-row">
+                <input id="optSelectionShortcut" type="text" readonly aria-label="划词翻译快捷键" />
+                <button id="optShortcutRecordBtn" class="btn soft small" type="button">录制快捷键</button>
+                <button id="optShortcutResetBtn" class="btn ghost small" type="button">恢复默认</button>
+              </div>
+              <p class="hint">
+                默认是「双击空格」。点「录制快捷键」后：双击空格 / Ctrl / Alt / Shift，或按下带修饰键的组合（如 Alt+D、Ctrl+Shift+S），或按 F1–F12 单键即可；录制时按 Esc 取消。请避免使用 Edge 自带的保留快捷键（如 Ctrl+W、Ctrl+T），它们可能在录制前就被浏览器截走。快捷键在输入框、可编辑区域和按钮上不会触发。
+              </p>
+              <p id="optShortcutStatus" class="hint" role="status" aria-live="polite"></p>
+            </div>
+            <p class="hint">
+              快捷键只在普通网页（http/https）的顶层页面生效；侧栏已打开时，选中的文字会直接送入侧栏翻译，页面内不显示气泡。关闭「划词气泡」后快捷键也不会触发。
+            </p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>浏览器级快捷键</h2>
+                <p>「打开或关闭侧栏」由 Edge 的扩展命令管理，不能设置成双击按键；其余动作由上面的划词翻译快捷键接替。</p>
+              </div>
+            </div>
+            <p class="hint">当前「打开/关闭译侧栏」：<strong id="browserShortcutValue">读取中…</strong></p>
+            <div class="button-row">
+              <button id="openShortcutsPageBtn" class="btn soft small" type="button">打开 Edge 快捷键设置</button>
+            </div>
+            <p class="hint">也可以在地址栏打开 <code>edge://extensions/shortcuts</code> 修改。浏览器不允许扩展把 Alt+Shift+T 这类命令改成本扩展自己监听的任意按键。</p>
+          </div>
+        </section>
+
+        <section class="options-section" id="section-providers">
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>API 翻译服务</h2>
+                <p>这些服务会出现在侧栏和悬浮球翻译的下拉列表中。密钥只保存在本机。</p>
+              </div>
+              <button id="addProviderBtn" class="btn soft small" type="button">＋ 添加</button>
+            </div>
+            <div id="providerList" class="stack"></div>
+            <button id="resetProvidersBtn" class="text-btn mt" type="button">恢复默认服务列表</button>
+          </div>
+        </section>
+
+        <section class="options-section" id="section-ocr">
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>OCR 识别服务</h2>
+                <p>截图翻译先把选区图片转成文字。默认使用本地 Windows OCR，也可以添加 RapidOCR、OCR.space 或 AI 视觉模型。</p>
+              </div>
+              <button id="addOcrProviderBtn" class="btn soft small" type="button">＋ 添加</button>
+            </div>
+            <div id="ocrProviderList" class="stack"></div>
+            <button id="resetOcrProvidersBtn" class="text-btn mt" type="button">恢复默认 OCR 服务列表</button>
+          </div>
+        </section>
+
+        <section class="options-section" id="section-web">
+          <div class="settings-card">
+            <div class="settings-card-head">
+              <div>
+                <h2>网页版翻译（右侧小窗）</h2>
+                <p>点击后会在独立窄窗口中打开并尽量贴到 Edge 窗口右侧。可用占位符：<code>{text}</code>、<code>{sl}</code>、<code>{tl}</code>、<code>{url}</code>。</p>
+              </div>
+              <button id="addWebServiceBtn" class="btn soft small" type="button">＋ 添加</button>
+            </div>
+            <div id="webServiceList" class="stack"></div>
+            <button id="resetWebServicesBtn" class="text-btn mt" type="button">恢复默认网页服务</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- 翻译服务编辑对话框 -->
+    <dialog id="providerDialog" class="dialog" aria-labelledby="providerDialogTitle">
+      <form id="providerForm" novalidate>
+        <div class="dialog-head">
+          <h2 id="providerDialogTitle">添加翻译服务</h2>
+          <button id="providerCloseBtn" class="icon-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="dialog-body">
+          <label class="field">
+            <span class="field-label">服务类型</span>
+            <select id="providerType"></select>
+          </label>
+          <p id="providerTypeHint" class="hint"></p>
+          <label class="field">
+            <span class="field-label">显示名称</span>
+            <input id="providerName" type="text" maxlength="60" autocomplete="off" />
+          </label>
+          <div id="providerFields" class="form-stack"></div>
+          <label class="check-row">
+            <input id="providerEnabled" type="checkbox" checked />
+            <span>启用此服务（会出现在翻译服务的下拉框中）</span>
+          </label>
+          <div id="providerDialogMsg" class="form-message hidden" role="alert"></div>
+        </div>
+        <div class="dialog-foot">
+          <button id="providerTestBtn" class="btn ghost small" type="button">测试连接</button>
+          <div class="spacer"></div>
+          <button id="providerCancelBtn" class="btn ghost small" type="button">取消</button>
+          <button class="btn primary small" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- OCR 服务编辑对话框 -->
+    <dialog id="ocrDialog" class="dialog" aria-labelledby="ocrDialogTitle">
+      <form id="ocrForm" novalidate>
+        <div class="dialog-head">
+          <h2 id="ocrDialogTitle">添加 OCR 服务</h2>
+          <button id="ocrCloseBtn" class="icon-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="dialog-body">
+          <label class="field">
+            <span class="field-label">识别服务类型</span>
+            <select id="ocrProviderType"></select>
+          </label>
+          <p id="ocrTypeHint" class="hint"></p>
+          <label class="field">
+            <span class="field-label">显示名称</span>
+            <input id="ocrName" type="text" maxlength="60" autocomplete="off" />
+          </label>
+          <div id="ocrFields" class="form-stack"></div>
+          <label class="check-row">
+            <input id="ocrEnabled" type="checkbox" checked />
+            <span>启用此 OCR 服务（会出现在截图翻译的下拉框中）</span>
+          </label>
+          <div id="ocrDialogMsg" class="form-message hidden" role="alert"></div>
+        </div>
+        <div class="dialog-foot">
+          <div class="spacer"></div>
+          <button id="ocrCancelBtn" class="btn ghost small" type="button">取消</button>
+          <button class="btn primary small" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 网页版服务编辑对话框 -->
+    <dialog id="webDialog" class="dialog" aria-labelledby="webDialogTitle">
+      <form id="webForm" novalidate>
+        <div class="dialog-head">
+          <h2 id="webDialogTitle">添加网页版翻译</h2>
+          <button id="webCloseBtn" class="icon-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="dialog-body">
+          <label class="field">
+            <span class="field-label">名称</span>
+            <input id="webName" type="text" maxlength="60" autocomplete="off" placeholder="例如：百度翻译" />
+          </label>
+          <label class="field">
+            <span class="field-label">网址模板</span>
+            <textarea id="webTemplate" rows="4" spellcheck="false" placeholder="https://example.com/translate?text={text}"></textarea>
+          </label>
+          <p class="hint">
+            占位符：<code>{text}</code> 当前文本（URL 编码）、<code>{sl}</code> 源语言、<code>{tl}</code> 目标语言、<code>{url}</code> 当前网页地址。
+          </p>
+          <div id="webDialogMsg" class="form-message hidden" role="alert"></div>
+        </div>
+        <div class="dialog-foot">
+          <div class="spacer"></div>
+          <button id="webCancelBtn" class="btn ghost small" type="button">取消</button>
+          <button class="btn primary small" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

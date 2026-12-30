@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "译侧栏 · Translate Sidebar",
+  "short_name": "译侧栏",
+  "version": "1.9.3",
+  "description": "Edge 右侧翻译侧栏：仿沉浸式翻译的悬浮球（主翻译图标在第 2 位，上下竖排图标+状态提示+完成对号）、原文下方双语对照、跨刷新翻译缓存、免费微软翻译默认、内置 PDF 阅读器划词直译、PDF 右键/拖放打开与截图 OCR。",
+  "permissions": ["sidePanel", "storage", "activeTab", "scripting", "contextMenus", "tabs", "system.display", "clipboardRead", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["selection-ball.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "打开译侧栏",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "打开或关闭译侧栏"
+    }
+  }
+}
